@@ -1,58 +1,59 @@
- RabbitMQ Consumer Worker
+# RabbitMQ Consumer Worker
 
 A Node.js worker service that consumes messages from a RabbitMQ queue and pushes them to connected clients in real time using Socket.IO.
 
- Prerequisites
+## Prerequisites
 
 - Node.js (v16+)
 - RabbitMQ server running locally
 
- Getting Started
+## Getting Started
 
 1. Install dependencies:
 
-
+```bash
 npm install
-
+```
 
 2. Configure `.env` (already included with defaults):
 
-
+```
 PORT=5000
 RABBITMQ_URL=amqp://localhost
 QUEUE_NAME=intern_queue
-
+```
 
 3. Start the server:
 
-
+```bash
 npm start
-
+```
 
 You should see:
 
+```
 Server started on http://localhost:5000
 Connected to RabbitMQ
 Listening on queue: intern_queue
+```
 
+## How to Test
 
- How to Test
-
- Publishing a message via CLI
+### Publishing a message via CLI
 
 Make sure you have `rabbitmqadmin` installed (comes with RabbitMQ management plugin), then run:
 
-
+```bash
 rabbitmqadmin publish exchange=amq.default routing_key=intern_queue payload='{"type":"notification","title":"Order Created","data":{"orderId":1234}}'
-
+```
 
 Or just go to http://localhost:15672 (login: guest/guest), navigate to the Queues tab, select `intern_queue`, and use the "Publish message" section.
 
- Connecting a Socket.IO client
+### Connecting a Socket.IO client
 
 Save this as `test.html` and open in a browser:
 
-html
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -80,17 +81,17 @@ html
   </script>
 </body>
 </html>
-
+```
 
 Once the HTML page is open, publish a message from RabbitMQ and it should show up instantly on the page.
 
- Project Structure
+## Project Structure
 
-
+```
 src/
   server.js    - Express + HTTP server setup, entry point
   rabbitmq.js  - RabbitMQ connection, consumer logic
   socket.js    - Socket.IO initialization
   config.js    - Loads env vars
 .env           - Environment config
-
+```
